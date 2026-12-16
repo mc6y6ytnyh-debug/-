@@ -102,8 +102,75 @@
       background: var(--ok);
     }
 
+    /* قسم اختيار حسب المزاج */
+    .mood-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .mood-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mood-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mood-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .mood-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .mood-add-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .controls-box {
-      margin-top: 18px;
+      margin-top: 16px;
       background: var(--card);
       border: 1px solid var(--accent-border);
       border-radius: 18px;
@@ -170,15 +237,18 @@
     }
 
     .item-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       background: var(--card);
       border: 1px solid var(--accent-border);
       padding: 14px;
       border-radius: 16px;
       margin-bottom: 10px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .item-info .name {
@@ -231,6 +301,56 @@
       text-align: center;
       font-weight: 800;
       font-size: 0.95rem;
+    }
+
+    /* خيارات التخصيص (السكر والملاحظات) */
+    .custom-panel {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--accent-border);
+    }
+
+    .sugar-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .sugar-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sugar-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sugar-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .item-note-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
     }
 
     .order-box {
@@ -296,13 +416,19 @@
     .cart-row {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       font-size: 0.88rem;
-      padding: 5px 0;
+      padding: 6px 0;
       border-bottom: 1px dashed rgba(0,0,0,0.08);
     }
 
     .cart-row:last-child {
       border-bottom: none;
+    }
+
+    .cart-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .total-line {
@@ -398,6 +524,16 @@
       </div>
     </header>
 
+    <!-- ميزة اختيار حسب المزاج -->
+    <section class="mood-box">
+      <div class="mood-title">محتار شنو تطلب؟ اختر مزاجك الحين:</div>
+      <div class="mood-grid" id="moodGrid"></div>
+      <div class="mood-result" id="moodResult">
+        <span id="moodSuggestionText"></span>
+        <button type="button" class="mood-add-btn" id="moodAddBtn">أضفه للسلة</button>
+      </div>
+    </section>
+
     <section class="controls-box">
       <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مشروب أو حلى..." />
       <div class="category-tabs" id="categoryTabs"></div>
@@ -447,20 +583,30 @@
       phoneIntl: '97333325956',
       phoneDisplay: '+973 3332 5956',
       adminPin: '1111',
+      sugarLevels: ['بدون سكر', 'سكر خفيف', 'سكر متوسط', 'حالي'],
+      moods: [
+        { label: '⚡ تركيز وطاقة', itemId: 1, reason: 'نقترح لك: إسبريسو لجرعة تركيز سريعة.' },
+        { label: '🌿 روقان وهدوء', itemId: 2, reason: 'نقترح لك: فلات وايت ناعم وموزون.' },
+        { label: '🧊 انتعاش بارد', itemId: 4, reason: 'نقترح لك: آيس ماتشا لاتيه منعش.' },
+        { label: '🍰 حلى يعدّل المزاج', itemId: 6, reason: 'نقترح لك: سان سيباستيان تشيزكيك طازج.' }
+      ],
       menu: [
-        { id: 1, category: 'قهوة مختصة', name: 'إسبريسو', desc: 'جرعة قهوة مختصة غنية ومتوازنة', price: 1.200 },
-        { id: 2, category: 'قهوة مختصة', name: 'فلات وايت', desc: 'إسبريسو مزدوج مع حليب مبخر ناعم', price: 1.800 },
-        { id: 3, category: 'قهوة مختصة', name: 'سبانش لاتيه', desc: 'قهوة مختصة مع حليب محلى كريمي', price: 2.100 },
-        { id: 4, category: 'مشروبات باردة وماتشا', name: 'آيس ماتشا لاتيه', desc: 'ماتشا يابانية فاخرة مع حليب بارد', price: 2.300 },
-        { id: 5, category: 'مشروبات باردة وماتشا', name: 'كولد برو', desc: 'قهوة مقطرة على البارد لمدة 16 ساعة', price: 2.000 },
-        { id: 6, category: 'حلويات ومخبوزات', name: 'سان سيباستيان تشيزكيك', desc: 'تشيزكيك كريمي مخبوز يقدم طازجاً', price: 2.500 },
-        { id: 7, category: 'حلويات ومخبوزات', name: 'كرواسون زبدة', desc: 'كرواسون فرنسي مقرمش بالزبدة', price: 1.400 }
+        { id: 1, category: 'قهوة مختصة', isDrink: true, name: 'إسبريسو', desc: 'جرعة قهوة مختصة غنية ومتوازنة', price: 1.200 },
+        { id: 2, category: 'قهوة مختصة', isDrink: true, name: 'فلات وايت', desc: 'إسبريسو مزدوج مع حليب مبخر ناعم', price: 1.800 },
+        { id: 3, category: 'قهوة مختصة', isDrink: true, name: 'سبانش لاتيه', desc: 'قهوة مختصة مع حليب محلى كريمي', price: 2.100 },
+        { id: 4, category: 'مشروبات باردة وماتشا', isDrink: true, name: 'آيس ماتشا لاتيه', desc: 'ماتشا يابانية فاخرة مع حليب بارد', price: 2.300 },
+        { id: 5, category: 'مشروبات باردة وماتشا', isDrink: true, name: 'كولد برو', desc: 'قهوة مقطرة على البارد لمدة 16 ساعة', price: 2.000 },
+        { id: 6, category: 'حلويات ومخبوزات', isDrink: false, name: 'سان سيباستيان تشيزكيك', desc: 'تشيزكيك كريمي مخبوز يقدم طازجاً', price: 2.500 },
+        { id: 7, category: 'حلويات ومخبوزات', isDrink: false, name: 'كرواسون زبدة', desc: 'كرواسون فرنسي مقرمش بالزبدة', price: 1.400 }
       ]
     };
 
     let selectedCategory = 'الكل';
     let searchQuery = '';
     let selectedOrderType = 'داخل الكوفي';
+    let activeMoodItemId = null;
+
+    // تخزين الكمية + مستوى السكر + ملاحظة لكل صنف
     const cart = {};
 
     document.getElementById('brandEn').textContent = CAFE_CONFIG.nameEn;
@@ -468,6 +614,31 @@
     document.getElementById('brandTagline').textContent = CAFE_CONFIG.tagline;
     document.getElementById('openStatus').textContent = CAFE_CONFIG.openStatus;
     document.getElementById('locationText').textContent = '📍 ' + CAFE_CONFIG.location;
+
+    function renderMoods() {
+      const grid = document.getElementById('moodGrid');
+      grid.innerHTML = '';
+      CAFE_CONFIG.moods.forEach((m, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mood-btn';
+        btn.textContent = m.label;
+        btn.onclick = () => {
+          document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeMoodItemId = m.itemId;
+          document.getElementById('moodSuggestionText').textContent = m.reason;
+          document.getElementById('moodResult').style.display = 'flex';
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('moodAddBtn').onclick = () => {
+        if (activeMoodItemId) {
+          changeQty(activeMoodItemId, 1);
+        }
+      };
+    }
 
     function renderCategories() {
       const tabsEl = document.getElementById('categoryTabs');
@@ -510,20 +681,47 @@
         groupEl.innerHTML = `<div class="menu-group-title">${cat}</div>`;
 
         filtered.filter(i => i.category === cat).forEach(item => {
-          const qty = cart[item.id] || 0;
+          const entry = cart[item.id];
+          const qty = entry ? entry.qty : 0;
+          const currentSugar = entry ? entry.sugar : 'سكر متوسط';
+          const currentNote = entry ? entry.note : '';
+
           const card = document.createElement('div');
           card.className = 'item-card';
+
+          let customHtml = '';
+          if (qty > 0) {
+            const sugarBtns = item.isDrink
+              ? `<div class="sugar-label">مستوى السكر:</div>
+                 <div class="sugar-pills">
+                   ${CAFE_CONFIG.sugarLevels.map(lvl => `
+                     <button type="button" class="sugar-btn ${currentSugar === lvl ? 'active' : ''}" onclick="setSugar(${item.id}, '${lvl}')">${lvl}</button>
+                   `).join('')}
+                 </div>`
+              : '';
+
+            customHtml = `
+              <div class="custom-panel">
+                ${sugarBtns}
+                <input type="text" class="item-note-input" placeholder="ملاحظة إضافية (مثل: بدون ثلج، حار جداً...)" value="${currentNote}" oninput="setItemNote(${item.id}, this.value)" />
+              </div>
+            `;
+          }
+
           card.innerHTML = `
-            <div class="item-info">
-              <div class="name">${item.name}</div>
-              <div class="desc">${item.desc}</div>
-              <div class="price">${item.price.toFixed(3)} ${CAFE_CONFIG.currency}</div>
+            <div class="item-top">
+              <div class="item-info">
+                <div class="name">${item.name}</div>
+                <div class="desc">${item.desc}</div>
+                <div class="price">${item.price.toFixed(3)} ${CAFE_CONFIG.currency}</div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                <span class="qty-count">${qty}</span>
+                <button type="button" class="qty-btn add" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
             </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <span class="qty-count">${qty}</span>
-              <button type="button" class="qty-btn add" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
+            ${customHtml}
           `;
           groupEl.appendChild(card);
         });
@@ -533,13 +731,31 @@
     }
 
     window.changeQty = function(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) {
+      const existing = cart[id];
+      const nextQty = (existing ? existing.qty : 0) + delta;
+      if (nextQty <= 0) {
         delete cart[id];
       } else {
-        cart[id] = next;
+        cart[id] = {
+          qty: nextQty,
+          sugar: existing ? existing.sugar : 'سكر متوسط',
+          note: existing ? existing.note : ''
+        };
       }
       renderMenu();
+      renderCart();
+    };
+
+    window.setSugar = function(id, level) {
+      if (!cart[id]) return;
+      cart[id].sugar = level;
+      renderMenu();
+      renderCart();
+    };
+
+    window.setItemNote = function(id, val) {
+      if (!cart[id]) return;
+      cart[id].note = val;
       renderCart();
     };
 
@@ -557,14 +773,22 @@
       let html = '';
       let total = 0;
 
-      entries.forEach(([id, qty]) => {
+      entries.forEach(([id, entry]) => {
         const item = CAFE_CONFIG.menu.find(m => m.id === Number(id));
         if (!item) return;
-        const lineTotal = item.price * qty;
+        const lineTotal = item.price * entry.qty;
         total += lineTotal;
+
+        const details = [];
+        if (item.isDrink && entry.sugar) details.push(entry.sugar);
+        if (entry.note && entry.note.trim()) details.push(entry.note.trim());
+
         html += `
           <div class="cart-row">
-            <span>${item.name} × ${qty}</span>
+            <div>
+              <div>${item.name} × ${entry.qty}</div>
+              ${details.length ? `<div class="cart-sub">${details.join(' • ')}</div>` : ''}
+            </div>
             <strong>${lineTotal.toFixed(3)} ${CAFE_CONFIG.currency}</strong>
           </div>
         `;
@@ -583,13 +807,10 @@
         const input = document.getElementById('orderDetailInput');
         if (selectedOrderType === 'داخل الكوفي') {
           input.placeholder = 'رقم الطاولة (مثال: طاولة 4)';
-          input.style.display = 'block';
         } else if (selectedOrderType === 'بالسيارة') {
           input.placeholder = 'نوع/لون السيارة أو رقمها (مثال: كامري بيضاء - 12345)';
-          input.style.display = 'block';
         } else {
           input.placeholder = 'ملاحظة للاستلام السريع (اختياري)';
-          input.style.display = 'block';
         }
       };
     });
@@ -619,7 +840,7 @@
       }
 
       msgEl.style.display = 'block';
-      msgEl.textContent = `تم تجهيز طلبك (${selectedOrderType}${detail ? ' - ' + detail : ''}). في الخطوة القادمة سنربطه مباشرة بشاشة الكاشير!`;
+      msgEl.textContent = `تم تجهيز طلبك (${selectedOrderType}${detail ? ' - ' + detail : ''}) مع تخصيص السكر والملاحظات. في الخطوة القادمة سنربطه مباشرة بشاشة الكاشير!`;
     };
 
     const socialContainer = document.getElementById('socialLinks');
@@ -629,6 +850,7 @@
     }
     document.getElementById('contactLine').textContent = `للتواصل والطلبات: ${CAFE_CONFIG.phoneDisplay}`;
 
+    renderMoods();
     renderCategories();
     renderMenu();
     renderCart();
