@@ -32,24 +32,28 @@
       flex-direction: column;
       justify-content: space-between;
       line-height: 1.6;
+      padding-bottom: 32px;
     }
 
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 28px 18px;
+      padding: 20px 16px;
     }
 
     header.brand-header {
       text-align: center;
-      padding: 28px 16px 22px;
+      padding: 22px 14px 18px;
       border-bottom: 1px solid var(--accent-border);
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
     }
 
     .brand-title-en {
       font-family: 'Playfair Display', serif;
-      font-size: 2.15rem;
+      font-size: 2.1rem;
       font-weight: 700;
       letter-spacing: 2px;
       color: var(--accent);
@@ -57,7 +61,7 @@
     }
 
     .brand-title-ar {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--text);
       margin-top: 2px;
@@ -70,12 +74,12 @@
     }
 
     .meta-bar {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px 18px;
-      font-size: 0.85rem;
+      gap: 8px 14px;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -98,51 +102,257 @@
       background: var(--ok);
     }
 
-    .preview-card {
+    .controls-box {
+      margin-top: 18px;
       background: var(--card);
       border: 1px solid var(--accent-border);
       border-radius: 18px;
-      padding: 22px;
-      margin-top: 26px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      padding: 14px;
     }
 
-    .preview-card h2 {
-      font-size: 1.05rem;
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 12px;
+      padding-bottom: 4px;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .menu-section {
+      margin-top: 18px;
+    }
+
+    .menu-group {
+      margin-bottom: 18px;
+    }
+
+    .menu-group-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+
+    .item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      padding: 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .item-info .name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .item-info .desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-info .price {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-top: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-btn.add {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .qty-count {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .order-box {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .order-box h2 {
+      font-size: 1.08rem;
       color: var(--accent);
       margin-bottom: 12px;
     }
 
-    .menu-group {
-      margin-top: 14px;
+    .order-types {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .menu-group-title {
-      font-size: 0.9rem;
+    .type-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: center;
     }
 
-    .sample-item {
+    .type-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .detail-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .cart-items {
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+
+    .cart-row:last-child {
+      border-bottom: none;
+    }
+
+    .total-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card-2);
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 14px;
     }
 
-    .sample-item .name { font-weight: 700; font-size: 0.95rem; }
-    .sample-item .desc { font-size: 0.8rem; color: var(--muted); }
-    .sample-item .price { font-weight: 800; color: var(--accent); direction: ltr; }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .empty-note {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+      padding: 8px;
+    }
 
     footer.brand-footer {
-      border-top: 1px solid var(--accent-border);
-      background: var(--card);
-      padding: 20px 18px 26px;
+      max-width: 760px;
+      width: 100%;
+      margin: 20px auto 0;
+      padding: 18px 16px;
       text-align: center;
+      border-top: 1px solid var(--accent-border);
     }
 
     .social-links {
@@ -150,7 +360,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .social-btn {
@@ -160,15 +370,14 @@
       padding: 8px 16px;
       border-radius: 999px;
       background: var(--accent);
-      border: 1px solid var(--accent);
       color: var(--accent-ink);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
     }
 
     .contact-line {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
   </style>
@@ -180,7 +389,6 @@
       <div class="brand-title-en" id="brandEn"></div>
       <div class="brand-title-ar" id="brandAr"></div>
       <div class="brand-tagline" id="brandTagline"></div>
-
       <div class="meta-bar">
         <span class="status-pill">
           <span class="status-dot"></span>
@@ -190,9 +398,35 @@
       </div>
     </header>
 
-    <section class="preview-card">
-      <h2>معاينة هوية المنيو (الخطوة 2)</h2>
-      <div id="previewMenu"></div>
+    <section class="controls-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مشروب أو حلى..." />
+      <div class="category-tabs" id="categoryTabs"></div>
+    </section>
+
+    <main class="menu-section" id="menuContainer"></main>
+
+    <section class="order-box">
+      <h2>سلة الطلب ونوع الخدمة</h2>
+
+      <div class="order-types" id="orderTypes">
+        <button type="button" class="type-btn active" data-type="داخل الكوفي">داخل الكوفي</button>
+        <button type="button" class="type-btn" data-type="بالسيارة">بالسيارة</button>
+        <button type="button" class="type-btn" data-type="استلام سريع">استلام سريع</button>
+      </div>
+
+      <input type="text" id="orderDetailInput" class="detail-input" placeholder="رقم الطاولة (مثال: طاولة 4)" />
+
+      <div class="cart-items" id="cartItems">
+        <div class="empty-note">السلة فارغة — أضيفي الأصناف من المنيو بالأعلى.</div>
+      </div>
+
+      <div class="total-line">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">0.000 BHD</span>
+      </div>
+
+      <button type="button" class="submit-btn" id="submitOrderBtn">تأكيد وإرسال الطلب</button>
+      <div class="feedback-msg" id="feedbackMsg"></div>
     </section>
   </div>
 
@@ -214,15 +448,20 @@
       phoneDisplay: '+973 3332 5956',
       adminPin: '1111',
       menu: [
-        { category: 'قهوة مختصة', name: 'إسبريسو', desc: 'جرعة قهوة مختصة غنية ومتوازنة', price: 1.200 },
-        { category: 'قهوة مختصة', name: 'فلات وايت', desc: 'إسبريسو مزدوج مع حليب مبخر ناعم', price: 1.800 },
-        { category: 'قهوة مختصة', name: 'سبانش لاتيه', desc: 'قهوة مختصة مع حليب محلى كريمي', price: 2.100 },
-        { category: 'مشروبات باردة وماتشا', name: 'آيس ماتشا لاتيه', desc: 'ماتشا يابانية فاخرة مع حليب بارد', price: 2.300 },
-        { category: 'مشروبات باردة وماتشا', name: 'كولد برو', desc: 'قهوة مقطرة على البارد لمدة 16 ساعة', price: 2.000 },
-        { category: 'حلويات ومخبوزات', name: 'سان سيباستيان تشيزكيك', desc: 'تشيزكيك كريمي مخبوز يقدم طازجاً', price: 2.500 },
-        { category: 'حلويات ومخبوزات', name: 'كرواسون زبدة', desc: 'كرواسون فرنسي مقرمش بالزبدة', price: 1.400 }
+        { id: 1, category: 'قهوة مختصة', name: 'إسبريسو', desc: 'جرعة قهوة مختصة غنية ومتوازنة', price: 1.200 },
+        { id: 2, category: 'قهوة مختصة', name: 'فلات وايت', desc: 'إسبريسو مزدوج مع حليب مبخر ناعم', price: 1.800 },
+        { id: 3, category: 'قهوة مختصة', name: 'سبانش لاتيه', desc: 'قهوة مختصة مع حليب محلى كريمي', price: 2.100 },
+        { id: 4, category: 'مشروبات باردة وماتشا', name: 'آيس ماتشا لاتيه', desc: 'ماتشا يابانية فاخرة مع حليب بارد', price: 2.300 },
+        { id: 5, category: 'مشروبات باردة وماتشا', name: 'كولد برو', desc: 'قهوة مقطرة على البارد لمدة 16 ساعة', price: 2.000 },
+        { id: 6, category: 'حلويات ومخبوزات', name: 'سان سيباستيان تشيزكيك', desc: 'تشيزكيك كريمي مخبوز يقدم طازجاً', price: 2.500 },
+        { id: 7, category: 'حلويات ومخبوزات', name: 'كرواسون زبدة', desc: 'كرواسون فرنسي مقرمش بالزبدة', price: 1.400 }
       ]
     };
+
+    let selectedCategory = 'الكل';
+    let searchQuery = '';
+    let selectedOrderType = 'داخل الكوفي';
+    const cart = {};
 
     document.getElementById('brandEn').textContent = CAFE_CONFIG.nameEn;
     document.getElementById('brandAr').textContent = CAFE_CONFIG.nameAr;
@@ -230,25 +469,158 @@
     document.getElementById('openStatus').textContent = CAFE_CONFIG.openStatus;
     document.getElementById('locationText').textContent = '📍 ' + CAFE_CONFIG.location;
 
-    const previewMenu = document.getElementById('previewMenu');
-    const categories = [...new Set(CAFE_CONFIG.menu.map(i => i.category))];
-    categories.forEach(cat => {
-      const group = document.createElement('div');
-      group.className = 'menu-group';
-      group.innerHTML = `<div class="menu-group-title">${cat}</div>`;
-      CAFE_CONFIG.menu.filter(i => i.category === cat).forEach(item => {
-        group.innerHTML += `
-          <div class="sample-item">
-            <div>
+    function renderCategories() {
+      const tabsEl = document.getElementById('categoryTabs');
+      const cats = ['الكل', ...new Set(CAFE_CONFIG.menu.map(i => i.category))];
+      tabsEl.innerHTML = '';
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (selectedCategory === cat ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          selectedCategory = cat;
+          renderCategories();
+          renderMenu();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = '';
+
+      const filtered = CAFE_CONFIG.menu.filter(item => {
+        const matchCat = selectedCategory === 'الكل' || item.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-note">لا توجد أصناف مطابقة للبحث.</div>`;
+        return;
+      }
+
+      const groups = [...new Set(filtered.map(i => i.category))];
+      groups.forEach(cat => {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'menu-group';
+        groupEl.innerHTML = `<div class="menu-group-title">${cat}</div>`;
+
+        filtered.filter(i => i.category === cat).forEach(item => {
+          const qty = cart[item.id] || 0;
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="item-info">
               <div class="name">${item.name}</div>
               <div class="desc">${item.desc}</div>
+              <div class="price">${item.price.toFixed(3)} ${CAFE_CONFIG.currency}</div>
             </div>
-            <div class="price">${item.price.toFixed(3)} ${CAFE_CONFIG.currency}</div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span class="qty-count">${qty}</span>
+              <button type="button" class="qty-btn add" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          `;
+          groupEl.appendChild(card);
+        });
+
+        container.appendChild(groupEl);
+      });
+    }
+
+    window.changeQty = function(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      renderMenu();
+      renderCart();
+    };
+
+    function renderCart() {
+      const cartEl = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const entries = Object.entries(cart);
+
+      if (!entries.length) {
+        cartEl.innerHTML = `<div class="empty-note">السلة فارغة — أضيفي الأصناف من المنيو بالأعلى.</div>`;
+        totalEl.textContent = `0.000 ${CAFE_CONFIG.currency}`;
+        return;
+      }
+
+      let html = '';
+      let total = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = CAFE_CONFIG.menu.find(m => m.id === Number(id));
+        if (!item) return;
+        const lineTotal = item.price * qty;
+        total += lineTotal;
+        html += `
+          <div class="cart-row">
+            <span>${item.name} × ${qty}</span>
+            <strong>${lineTotal.toFixed(3)} ${CAFE_CONFIG.currency}</strong>
           </div>
         `;
       });
-      previewMenu.appendChild(group);
+
+      cartEl.innerHTML = html;
+      totalEl.textContent = `${total.toFixed(3)} ${CAFE_CONFIG.currency}`;
+    }
+
+    document.querySelectorAll('#orderTypes .type-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#orderTypes .type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedOrderType = btn.dataset.type;
+
+        const input = document.getElementById('orderDetailInput');
+        if (selectedOrderType === 'داخل الكوفي') {
+          input.placeholder = 'رقم الطاولة (مثال: طاولة 4)';
+          input.style.display = 'block';
+        } else if (selectedOrderType === 'بالسيارة') {
+          input.placeholder = 'نوع/لون السيارة أو رقمها (مثال: كامري بيضاء - 12345)';
+          input.style.display = 'block';
+        } else {
+          input.placeholder = 'ملاحظة للاستلام السريع (اختياري)';
+          input.style.display = 'block';
+        }
+      };
     });
+
+    document.getElementById('searchInput').oninput = (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    };
+
+    document.getElementById('submitOrderBtn').onclick = () => {
+      const msgEl = document.getElementById('feedbackMsg');
+      const entries = Object.entries(cart);
+      const detail = document.getElementById('orderDetailInput').value.trim();
+
+      if (!entries.length) {
+        msgEl.style.display = 'block';
+        msgEl.textContent = 'أضيفي صنفاً واحداً على الأقل قبل تأكيد الطلب.';
+        return;
+      }
+
+      if ((selectedOrderType === 'داخل الكوفي' || selectedOrderType === 'بالسيارة') && !detail) {
+        msgEl.style.display = 'block';
+        msgEl.textContent = selectedOrderType === 'داخل الكوفي'
+          ? 'يرجى كتابة رقم الطاولة.'
+          : 'يرجى كتابة تفاصيل أو رقم السيارة.';
+        return;
+      }
+
+      msgEl.style.display = 'block';
+      msgEl.textContent = `تم تجهيز طلبك (${selectedOrderType}${detail ? ' - ' + detail : ''}). في الخطوة القادمة سنربطه مباشرة بشاشة الكاشير!`;
+    };
 
     const socialContainer = document.getElementById('socialLinks');
     if (CAFE_CONFIG.phoneIntl) {
@@ -256,6 +628,10 @@
       socialContainer.innerHTML += `<a class="social-btn" href="tel:+${CAFE_CONFIG.phoneIntl}">اتصال هاتفي</a>`;
     }
     document.getElementById('contactLine').textContent = `للتواصل والطلبات: ${CAFE_CONFIG.phoneDisplay}`;
+
+    renderCategories();
+    renderMenu();
+    renderCart();
   </script>
 </body>
 </html>
