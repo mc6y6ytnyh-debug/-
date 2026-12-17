@@ -37,7 +37,7 @@
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 20px 16px;
     }
@@ -102,20 +102,20 @@
       background: var(--ok);
     }
 
-    /* قسم اختيار حسب المزاج */
-    .mood-box {
+    .mood-box, .controls-box, .order-box, .panel-card {
       margin-top: 16px;
       background: var(--card);
       border: 1px solid var(--accent-border);
       border-radius: 18px;
-      padding: 14px;
+      padding: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
     }
 
-    .mood-title {
-      font-size: 0.94rem;
+    .section-title {
+      font-size: 1rem;
       font-weight: 800;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .mood-grid {
@@ -134,7 +134,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      text-align: center;
     }
 
     .mood-btn.active {
@@ -156,41 +155,42 @@
       font-size: 0.84rem;
     }
 
-    .mood-add-btn {
-      padding: 6px 12px;
+    .mood-add-btn, .btn-primary, .btn-secondary, .btn-danger {
+      padding: 8px 14px;
       border-radius: 10px;
       border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .controls-box {
-      margin-top: 16px;
-      background: var(--card);
+    .mood-add-btn, .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
       border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      padding: 14px;
     }
 
-    .search-input {
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .search-input, .detail-input, .item-note-input, .field-input, .field-select {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid var(--accent-border);
       background: var(--bg);
       color: var(--text);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
     }
 
     .category-tabs {
@@ -220,20 +220,13 @@
       border-color: var(--accent);
     }
 
-    .menu-section {
-      margin-top: 18px;
-    }
-
-    .menu-group {
-      margin-bottom: 18px;
-    }
-
+    .menu-section { margin-top: 16px; }
+    .menu-group { margin-bottom: 18px; }
     .menu-group-title {
       font-size: 1rem;
       font-weight: 800;
       color: var(--accent);
       margin-bottom: 10px;
-      padding-right: 4px;
     }
 
     .item-card {
@@ -251,18 +244,8 @@
       gap: 12px;
     }
 
-    .item-info .name {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    .item-info .desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    .item-info .name { font-weight: 800; font-size: 0.98rem; }
+    .item-info .desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
     .item-info .price {
       font-weight: 800;
       font-size: 0.9rem;
@@ -272,13 +255,7 @@
       text-align: right;
     }
 
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    .qty-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .qty-btn {
       width: 34px;
       height: 34px;
@@ -290,40 +267,17 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .qty-btn.add { background: var(--accent); color: var(--accent-ink); }
+    .qty-count { min-width: 22px; text-align: center; font-weight: 800; }
 
-    .qty-btn.add {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .qty-count {
-      min-width: 22px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    /* خيارات التخصيص (السكر والملاحظات) */
     .custom-panel {
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed var(--accent-border);
     }
 
-    .sugar-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .sugar-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
+    .sugar-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .sugar-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .sugar-btn {
       padding: 4px 10px;
       border-radius: 999px;
@@ -335,44 +289,13 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .sugar-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .item-note-input {
-      width: 100%;
-      padding: 7px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--accent-border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.8rem;
-    }
-
-    .order-box {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1.5px solid var(--accent-border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .order-box h2 {
-      font-size: 1.08rem;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
+    .sugar-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     .order-types {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .type-btn {
@@ -385,60 +308,34 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      text-align: center;
     }
 
-    .type-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
-    .detail-input {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--accent-border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
+    .type-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     .cart-items {
       background: var(--card-2);
       border-radius: 14px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin: 12px 0;
     }
 
     .cart-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
       font-size: 0.88rem;
       padding: 6px 0;
       border-bottom: 1px dashed rgba(0,0,0,0.08);
     }
-
-    .cart-row:last-child {
-      border-bottom: none;
-    }
-
-    .cart-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .cart-row:last-child { border-bottom: none; }
+    .cart-sub { font-size: 0.76rem; color: var(--muted); }
 
     .total-line {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-size: 1.05rem;
       font-weight: 800;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .submit-btn {
@@ -460,39 +357,62 @@
       border-radius: 12px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      color: var(--text);
       font-size: 0.86rem;
       display: none;
     }
 
-    .empty-note {
-      color: var(--muted);
+    .empty-note { color: var(--muted); font-size: 0.86rem; text-align: center; padding: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .admin-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: 8px;
       font-size: 0.86rem;
-      text-align: center;
-      padding: 8px;
+    }
+
+    .order-card {
+      background: var(--card-2);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .status-badge {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
 
     footer.brand-footer {
-      max-width: 760px;
+      max-width: 780px;
       width: 100%;
       margin: 20px auto 0;
-      padding: 18px 16px;
+      padding: 16px;
       text-align: center;
       border-top: 1px solid var(--accent-border);
     }
 
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
+    .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 8px; }
     .social-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 8px 16px;
       border-radius: 999px;
       background: var(--accent);
@@ -501,11 +421,7 @@
       font-size: 0.84rem;
       font-weight: 700;
     }
-
-    .contact-line {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    .contact-line { font-size: 0.84rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -524,45 +440,82 @@
       </div>
     </header>
 
-    <!-- ميزة اختيار حسب المزاج -->
-    <section class="mood-box">
-      <div class="mood-title">محتار شنو تطلب؟ اختر مزاجك الحين:</div>
-      <div class="mood-grid" id="moodGrid"></div>
-      <div class="mood-result" id="moodResult">
-        <span id="moodSuggestionText"></span>
-        <button type="button" class="mood-add-btn" id="moodAddBtn">أضفه للسلة</button>
+    <div id="customerView">
+      <section class="mood-box">
+        <div class="section-title">محتار شنو تطلب؟ اختر مزاجك الحين:</div>
+        <div class="mood-grid" id="moodGrid"></div>
+        <div class="mood-result" id="moodResult">
+          <span id="moodSuggestionText"></span>
+          <button type="button" class="mood-add-btn" id="moodAddBtn">أضفه للسلة</button>
+        </div>
+      </section>
+
+      <section class="controls-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مشروب أو حلى..." />
+        <div class="category-tabs" id="categoryTabs"></div>
+      </section>
+
+      <main class="menu-section" id="menuContainer"></main>
+
+      <section class="order-box">
+        <div class="section-title">سلة الطلب ونوع الخدمة</div>
+
+        <div class="order-types" id="orderTypes">
+          <button type="button" class="type-btn active" data-type="داخل الكوفي">داخل الكوفي</button>
+          <button type="button" class="type-btn" data-type="بالسيارة">بالسيارة</button>
+          <button type="button" class="type-btn" data-type="استلام سريع">استلام سريع</button>
+        </div>
+
+        <input type="text" id="orderDetailInput" class="detail-input" placeholder="رقم الطاولة (مثال: طاولة 4)" />
+
+        <div class="cart-items" id="cartItems">
+          <div class="empty-note">السلة فارغة — أضيفي الأصناف من المنيو بالأعلى.</div>
+        </div>
+
+        <div class="total-line">
+          <span>الإجمالي:</span>
+          <span id="cartTotal">0.000 BHD</span>
+        </div>
+
+        <button type="button" class="submit-btn" id="submitOrderBtn">تأكيد وإرسال الطلب</button>
+        <div class="feedback-msg" id="feedbackMsg"></div>
+      </section>
+    </div>
+
+    <section class="panel-card" id="adminPanel" style="display:none;">
+      <div class="section-title">لوحة الإدارة — كوفي حمان</div>
+
+      <div id="adminLockBox">
+        <input type="password" id="adminPinInput" class="field-input" placeholder="أدخلي الرمز السري (1111)" style="margin-bottom:10px;" />
+        <button type="button" class="btn-primary" id="unlockAdminBtn">دخول الإدارة</button>
+        <div id="adminPinError" style="color:#991b1b;font-size:0.82rem;margin-top:6px;"></div>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="text" id="newItemName" class="field-input" placeholder="اسم الصنف الجديد" />
+          <input type="number" step="0.001" id="newItemPrice" class="field-input" placeholder="السعر بالـ BHD (مثال: 1.900)" />
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="text" id="newItemCat" class="field-input" placeholder="القسم (مثال: قهوة مختصة)" />
+          <select id="newItemType" class="field-select">
+            <option value="true">مشروب (يظهر له مستوى السكر)</option>
+            <option value="false">حلى / مخبوزات</option>
+          </select>
+        </div>
+        <input type="text" id="newItemDesc" class="field-input" placeholder="وصف قصير للصنف" style="margin-bottom:10px;" />
+        <button type="button" class="btn-primary" id="addMenuItemBtn">إضافة الصنف للمنيو</button>
+
+        <div id="adminMenuList" style="margin-top:14px;"></div>
       </div>
     </section>
 
-    <section class="controls-box">
-      <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن مشروب أو حلى..." />
-      <div class="category-tabs" id="categoryTabs"></div>
-    </section>
-
-    <main class="menu-section" id="menuContainer"></main>
-
-    <section class="order-box">
-      <h2>سلة الطلب ونوع الخدمة</h2>
-
-      <div class="order-types" id="orderTypes">
-        <button type="button" class="type-btn active" data-type="داخل الكوفي">داخل الكوفي</button>
-        <button type="button" class="type-btn" data-type="بالسيارة">بالسيارة</button>
-        <button type="button" class="type-btn" data-type="استلام سريع">استلام سريع</button>
+    <section class="panel-card" id="cashierPanel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div class="section-title" style="margin-bottom:0;">شاشة الكاشير والباريستا</div>
+        <button type="button" class="btn-secondary" id="refreshOrdersBtn">تحديث الطلبات</button>
       </div>
-
-      <input type="text" id="orderDetailInput" class="detail-input" placeholder="رقم الطاولة (مثال: طاولة 4)" />
-
-      <div class="cart-items" id="cartItems">
-        <div class="empty-note">السلة فارغة — أضيفي الأصناف من المنيو بالأعلى.</div>
-      </div>
-
-      <div class="total-line">
-        <span>الإجمالي:</span>
-        <span id="cartTotal">0.000 BHD</span>
-      </div>
-
-      <button type="button" class="submit-btn" id="submitOrderBtn">تأكيد وإرسال الطلب</button>
-      <div class="feedback-msg" id="feedbackMsg"></div>
+      <div id="cashierOrdersList"></div>
     </section>
   </div>
 
@@ -590,7 +543,7 @@
         { label: '🧊 انتعاش بارد', itemId: 4, reason: 'نقترح لك: آيس ماتشا لاتيه منعش.' },
         { label: '🍰 حلى يعدّل المزاج', itemId: 6, reason: 'نقترح لك: سان سيباستيان تشيزكيك طازج.' }
       ],
-      menu: [
+      defaultMenu: [
         { id: 1, category: 'قهوة مختصة', isDrink: true, name: 'إسبريسو', desc: 'جرعة قهوة مختصة غنية ومتوازنة', price: 1.200 },
         { id: 2, category: 'قهوة مختصة', isDrink: true, name: 'فلات وايت', desc: 'إسبريسو مزدوج مع حليب مبخر ناعم', price: 1.800 },
         { id: 3, category: 'قهوة مختصة', isDrink: true, name: 'سبانش لاتيه', desc: 'قهوة مختصة مع حليب محلى كريمي', price: 2.100 },
@@ -601,13 +554,39 @@
       ]
     };
 
+    const MENU_STORAGE_KEY = `menu_${CAFE_CONFIG.cafeId}`;
+    const ORDERS_STORAGE_KEY = `orders_${CAFE_CONFIG.cafeId}`;
+
+    let menuItems = loadMenu();
     let selectedCategory = 'الكل';
     let searchQuery = '';
     let selectedOrderType = 'داخل الكوفي';
     let activeMoodItemId = null;
-
-    // تخزين الكمية + مستوى السكر + ملاحظة لكل صنف
     const cart = {};
+
+    function loadMenu() {
+      try {
+        const saved = localStorage.getItem(MENU_STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return [...CAFE_CONFIG.defaultMenu];
+    }
+
+    function saveMenu() {
+      localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menuItems));
+    }
+
+    function loadOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrders(list) {
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+    }
 
     document.getElementById('brandEn').textContent = CAFE_CONFIG.nameEn;
     document.getElementById('brandAr').textContent = CAFE_CONFIG.nameAr;
@@ -618,7 +597,7 @@
     function renderMoods() {
       const grid = document.getElementById('moodGrid');
       grid.innerHTML = '';
-      CAFE_CONFIG.moods.forEach((m, idx) => {
+      CAFE_CONFIG.moods.forEach(m => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'mood-btn';
@@ -634,15 +613,14 @@
       });
 
       document.getElementById('moodAddBtn').onclick = () => {
-        if (activeMoodItemId) {
-          changeQty(activeMoodItemId, 1);
-        }
+        if (activeMoodItemId) changeQty(activeMoodItemId, 1);
       };
     }
 
     function renderCategories() {
       const tabsEl = document.getElementById('categoryTabs');
-      const cats = ['الكل', ...new Set(CAFE_CONFIG.menu.map(i => i.category))];
+      const cats = ['الكل', ...new Set(menuItems.map(i => i.category))];
+      if (!cats.includes(selectedCategory)) selectedCategory = 'الكل';
       tabsEl.innerHTML = '';
       cats.forEach(cat => {
         const btn = document.createElement('button');
@@ -662,10 +640,10 @@
       const container = document.getElementById('menuContainer');
       container.innerHTML = '';
 
-      const filtered = CAFE_CONFIG.menu.filter(item => {
+      const filtered = menuItems.filter(item => {
         const matchCat = selectedCategory === 'الكل' || item.category === selectedCategory;
         const q = searchQuery.trim().toLowerCase();
-        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        const matchSearch = !q || item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
         return matchCat && matchSearch;
       });
 
@@ -712,8 +690,8 @@
             <div class="item-top">
               <div class="item-info">
                 <div class="name">${item.name}</div>
-                <div class="desc">${item.desc}</div>
-                <div class="price">${item.price.toFixed(3)} ${CAFE_CONFIG.currency}</div>
+                <div class="desc">${item.desc || ''}</div>
+                <div class="price">${Number(item.price).toFixed(3)} ${CAFE_CONFIG.currency}</div>
               </div>
               <div class="qty-controls">
                 <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
@@ -774,9 +752,9 @@
       let total = 0;
 
       entries.forEach(([id, entry]) => {
-        const item = CAFE_CONFIG.menu.find(m => m.id === Number(id));
+        const item = menuItems.find(m => m.id === Number(id));
         if (!item) return;
-        const lineTotal = item.price * entry.qty;
+        const lineTotal = Number(item.price) * entry.qty;
         total += lineTotal;
 
         const details = [];
@@ -839,9 +817,157 @@
         return;
       }
 
+      let total = 0;
+      const itemsSummary = [];
+      entries.forEach(([id, entry]) => {
+        const item = menuItems.find(m => m.id === Number(id));
+        if (!item) return;
+        total += Number(item.price) * entry.qty;
+        const extras = [];
+        if (item.isDrink && entry.sugar) extras.push(entry.sugar);
+        if (entry.note && entry.note.trim()) extras.push(entry.note.trim());
+        itemsSummary.push(`${item.name} × ${entry.qty}${extras.length ? ' (' + extras.join('، ') + ')' : ''}`);
+      });
+
+      const orders = loadOrders();
+      const orderNum = orders.length + 1;
+      orders.unshift({
+        id: Date.now(),
+        num: orderNum,
+        type: selectedOrderType,
+        detail: detail || 'بدون تفاصيل',
+        items: itemsSummary,
+        total: total.toFixed(3),
+        status: 'جديد'
+      });
+      saveOrders(orders);
+
       msgEl.style.display = 'block';
-      msgEl.textContent = `تم تجهيز طلبك (${selectedOrderType}${detail ? ' - ' + detail : ''}) مع تخصيص السكر والملاحظات. في الخطوة القادمة سنربطه مباشرة بشاشة الكاشير!`;
+      msgEl.textContent = `تم إرسال الطلب رقم #${orderNum} (${selectedOrderType}${detail ? ' - ' + detail : ''}) بنجاح!`;
     };
+
+    document.getElementById('unlockAdminBtn').onclick = () => {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const errEl = document.getElementById('adminPinError');
+      if (pin === CAFE_CONFIG.adminPin) {
+        errEl.textContent = '';
+        document.getElementById('adminLockBox').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        renderAdminMenu();
+      } else {
+        errEl.textContent = 'الرمز السري غير صحيح.';
+      }
+    };
+
+    document.getElementById('addMenuItemBtn').onclick = () => {
+      const name = document.getElementById('newItemName').value.trim();
+      const price = parseFloat(document.getElementById('newItemPrice').value);
+      const category = document.getElementById('newItemCat').value.trim() || 'أصناف جديدة';
+      const isDrink = document.getElementById('newItemType').value === 'true';
+      const desc = document.getElementById('newItemDesc').value.trim();
+
+      if (!name || isNaN(price) || price <= 0) return;
+
+      menuItems.push({
+        id: Date.now(),
+        name,
+        price,
+        category,
+        isDrink,
+        desc
+      });
+      saveMenu();
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemPrice').value = '';
+      document.getElementById('newItemDesc').value = '';
+      renderAdminMenu();
+      renderCategories();
+      renderMenu();
+    };
+
+    function renderAdminMenu() {
+      const listEl = document.getElementById('adminMenuList');
+      listEl.innerHTML = '';
+      menuItems.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'admin-item-row';
+        row.innerHTML = `
+          <div><strong>${item.name}</strong> (${item.category}) — ${Number(item.price).toFixed(3)} ${CAFE_CONFIG.currency}</div>
+          <button type="button" class="btn-danger" onclick="deleteMenuItem(${item.id})">حذف</button>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    window.deleteMenuItem = function(id) {
+      menuItems = menuItems.filter(i => i.id !== id);
+      saveMenu();
+      renderAdminMenu();
+      renderCategories();
+      renderMenu();
+    };
+
+    function renderCashierOrders() {
+      const listEl = document.getElementById('cashierOrdersList');
+      const orders = loadOrders();
+      if (!orders.length) {
+        listEl.innerHTML = `<div class="empty-note" style="margin-top:12px;">لا توجد طلبات واردة حالياً.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = '';
+      orders.forEach(ord => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        card.innerHTML = `
+          <div class="order-head">
+            <span>طلب #${ord.num} • ${ord.type} (${ord.detail})</span>
+            <span class="status-badge">${ord.status}</span>
+          </div>
+          <div style="font-size:0.84rem;margin-bottom:6px;">${ord.items.join(' | ')}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>الإجمالي: ${ord.total} ${CAFE_CONFIG.currency}</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-secondary" onclick="updateOrderStatus(${ord.id}, 'قيد التحضير')">قيد التحضير</button>
+              <button type="button" class="btn-primary" onclick="updateOrderStatus(${ord.id}, 'جاهز')">جاهز</button>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    window.updateOrderStatus = function(id, status) {
+      const orders = loadOrders().map(o => o.id === id ? { ...o, status } : o);
+      saveOrders(orders);
+      renderCashierOrders();
+    };
+
+    document.getElementById('refreshOrdersBtn').onclick = renderCashierOrders;
+
+    function syncViewByHash() {
+      const h = window.location.hash;
+      const customerEl = document.getElementById('customerView');
+      const adminEl = document.getElementById('adminPanel');
+      const cashierEl = document.getElementById('cashierPanel');
+
+      if (h === '#admin') {
+        customerEl.style.display = 'none';
+        adminEl.style.display = 'block';
+        cashierEl.style.display = 'none';
+      } else if (h === '#cashier') {
+        customerEl.style.display = 'none';
+        adminEl.style.display = 'none';
+        cashierEl.style.display = 'block';
+        renderCashierOrders();
+      } else {
+        customerEl.style.display = 'block';
+        adminEl.style.display = 'none';
+        cashierEl.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('hashchange', syncViewByHash);
 
     const socialContainer = document.getElementById('socialLinks');
     if (CAFE_CONFIG.phoneIntl) {
@@ -854,6 +980,7 @@
     renderCategories();
     renderMenu();
     renderCart();
+    syncViewByHash();
   </script>
 </body>
 </html>
